@@ -241,6 +241,51 @@
     @media (prefers-reduced-motion: reduce) {
       .callout { animation: none !important; }
     }
+
+    /* ── Nav right group ── */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    /* ── Tablet ≤ 900px ── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 40px; }
+      .nav-right { gap: 28px; }
+      h1 { font-size: 56px; }
+      .phone-img { width: 360px; }
+    }
+
+    /* ── Hide callouts below 800px ── */
+    @media (max-width: 800px) {
+      .callout { display: none; }
+    }
+
+    /* ── Mobile ≤ 640px ── */
+    @media (max-width: 640px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .nav-right { gap: 0; }
+
+      h1 { font-size: 40px; }
+      .subtext { font-size: 16px; }
+
+      .cta-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+        max-width: 320px;
+      }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+
+      .companies { padding: 36px 20px 0; }
+      .companies-inner { flex-wrap: wrap; gap: 20px; }
+
+      .phone-section { padding: 40px 0 0; }
+      .phone-img { width: min(300px, 85vw); }
+    }
   </style>
 </head>
 <body>
@@ -248,7 +293,7 @@
   <!-- Navbar -->
   <nav>
     <span class="logo">Even</span>
-    <div style="display:flex;align-items:center;gap:60px;">
+    <div class="nav-right">
       <div class="nav-links">
         <a href="#">Products</a>
         <a href="#">Solutions</a>

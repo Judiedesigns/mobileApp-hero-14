@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Even — Your finances, made clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pacifico&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fafaf9;
+      color: #0a0a0a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 100px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      background: #fafaf9;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 24px;
+      letter-spacing: -0.05em;
+      background: linear-gradient(180deg, #918df6 0%, #2563eb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding: 0 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #0a0a0a;
+      text-decoration: none;
+      letter-spacing: -0.05em;
+      transition: opacity 0.15s;
+    }
+    .nav-links a:hover { opacity: 0.6; }
+
+    a.btn-beta {
+      display: inline-flex;
+      align-items: center;
+      background: #eef4ff;
+      border: 1px solid #447cfb;
+      border-radius: 9999px;
+      padding: 9px 21px;
+      font-size: 13px;
+      color: #447CFB;
+      text-decoration: none;
+      letter-spacing: -0.06em;
+      line-height: 24px;
+      transition: background 0.15s;
+    }
+    a.btn-beta:hover { background: #dde9ff; }
+
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 72px 24px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #eef4ff;
+      border: 1px solid rgba(44,120,252,0.2);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #2c78fc;
+      letter-spacing: -0.02em;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #2c78fc;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 72px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #181925;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .subtext {
+      font-size: 18px;
+      color: #777;
+      text-align: center;
+      line-height: 24px;
+      letter-spacing: -0.02em;
+      max-width: 440px;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 16px;
+      letter-spacing: -0.05em;
+      border-radius: 9999px;
+      text-decoration: none;
+      line-height: 24px;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #1d52d4; transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 21px;
+      background: rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.05);
+      color: #666;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      border-radius: 9999px;
+      text-decoration: none;
+      line-height: 24px;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: rgba(0,0,0,0.07); }
+
+    /* ── Company logos ── */
+    .companies {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 0 0;
+      width: 100%;
+    }
+    .companies-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0.55;
+      filter: grayscale(1);
+    }
+    .companies-inner img {
+      display: block;
+      object-fit: contain;
+    }
+
+    /* ── Phone mockup section ── */
+    .phone-section {
+      display: flex;
+      justify-content: center;
+      padding: 60px 0 0;
+      position: relative;
+    }
+
+    .phone-img {
+      width: 420px;
+      display: block;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* ── Floating callout badges ── */
+    .callout {
+      position: absolute;
+      display: flex; align-items: center; gap: 10px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 14px; padding: 11px 15px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06);
+      white-space: nowrap; z-index: 30;
+    }
+    .callout-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .callout-icon svg { width: 16px; height: 16px; }
+    .callout-label { font-size: 10px; color: #a3a3a0; font-family: 'Geist', sans-serif; margin-bottom: 1px; }
+    .callout-value { font-size: 13px; font-weight: 600; color: #0a0a0a; font-family: 'Geist', sans-serif; }
+
+    .c1 { left: calc(50% - 380px); top: 160px;    animation: float1 5s   ease-in-out infinite; }
+    .c2 { right: calc(50% - 380px); top: 160px;   animation: float2 6s   ease-in-out infinite; }
+    .c3 { left: calc(50% - 360px);  bottom: 220px; animation: float3 5.5s ease-in-out infinite; }
+    .c4 { right: calc(50% - 360px); bottom: 220px; animation: float4 4.8s ease-in-out infinite; }
+
+    /* ── Keyframes ── */
+    @keyframes float1 {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+    @keyframes float3 {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(7px); }
+    }
+    @keyframes float4 {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .callout { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <span class="logo">Even</span>
+    <div style="display:flex;align-items:center;gap:60px;">
+      <div class="nav-links">
+        <a href="#">Products</a>
+        <a href="#">Solutions</a>
+        <a href="#">Careers</a>
+        <a href="#">Docs</a>
+      </div>
+      <a href="#" class="btn-beta">Join free beta</a>
+    </div>
+  </nav>
+
+  <!-- Hero text -->
+  <div class="hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Now in Public Beta
+    </div>
+    <h1>Your finances, made clear</h1>
+    <p class="subtext">Track your spending, grow savings, and hit your goals all in one, built for the way you live.</p>
+    <div class="cta-row">
+      <a href="#" class="btn-primary">Get started free</a>
+      <a href="#" class="btn-secondary">See demo</a>
+    </div>
+  </div>
+
+  <!-- Company logos -->
+  <div class="companies">
+    <div class="companies-inner">
+      <!-- Descript -->
+      <div style="position:relative;width:100px;height:27px;overflow:hidden;flex-shrink:0;">
+        <img alt="Descript" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left;" src="https://www.figma.com/api/mcp/asset/2884ec61-bef6-4db8-9017-93a527789ab4" />
+      </div>
+      <!-- Attentive -->
+      <div style="position:relative;width:100px;height:28px;overflow:hidden;flex-shrink:0;">
+        <img alt="Attentive" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;" src="https://www.figma.com/api/mcp/asset/6fb9727d-18a2-470e-8a2e-6e34927ed316" />
+      </div>
+      <!-- Wealthsimple -->
+      <div style="position:relative;width:110px;height:24px;flex-shrink:0;">
+        <img alt="Wealthsimple" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;" src="https://www.figma.com/api/mcp/asset/72820fd0-a99e-4306-a756-578cb37ec527" />
+      </div>
+      <!-- Gusto -->
+      <div style="position:relative;width:64px;height:26px;overflow:hidden;flex-shrink:0;">
+        <img alt="Gusto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;" src="https://www.figma.com/api/mcp/asset/28eafc10-1d5a-4bb3-a6fc-1a5b68e95369" />
+      </div>
+      <!-- Attentive 2 -->
+      <div style="position:relative;width:100px;height:15px;flex-shrink:0;">
+        <img alt="Attentive" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;" src="https://www.figma.com/api/mcp/asset/a3f17baa-eec3-4751-a490-4293593ce945" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone mockup with floating callouts -->
+  <div class="phone-section">
+
+    <!-- Callout 1 — top left -->
+    <div class="callout c1">
+      <div class="callout-icon" style="background:#eef4ff;">
+        <svg fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <div class="callout-label">Security</div>
+        <div class="callout-value">Bank-level</div>
+      </div>
+    </div>
+
+    <!-- Callout 2 — top right -->
+    <div class="callout c2">
+      <div class="callout-icon" style="background:#fff7ed;">
+        <svg fill="none" stroke="#f97316" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div>
+        <div class="callout-label">Real-time sync</div>
+        <div class="callout-value">Instant</div>
+      </div>
+    </div>
+
+    <!-- Callout 3 — bottom left -->
+    <div class="callout c3">
+      <div class="callout-icon" style="background:#f0fdf4;">
+        <svg fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      </div>
+      <div>
+        <div class="callout-label">AI Insights</div>
+        <div class="callout-value">Powered</div>
+      </div>
+    </div>
+
+    <!-- Callout 4 — bottom right -->
+    <div class="callout c4">
+      <div class="callout-icon" style="background:#fef9c3;">
+        <svg fill="none" stroke="#ca8a04" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+      </div>
+      <div>
+        <div class="callout-label">Goals met</div>
+        <div class="callout-value">97% rate</div>
+      </div>
+    </div>
+
+    <img src="image.png" alt="App dashboard mockup" class="phone-img" />
+
+  </div>
+
+</body>
+</html>

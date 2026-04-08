@@ -1,10 +1,9 @@
-i am working on a 20 day ai build, and this is day 11 of my task.
+I’m currently on a 20-day AI build challenge, and this project is Day 11.
 
-Mobile App Hero
+Project: Mobile App Hero Section
 
-the prompt :Build a hero section for a mobile app landing page. 
-Feature a phone mockup image in the center with a subtle glow/shadow effect. 
-Around the phone, position 3-4 feature callouts that orbit or float gently. 
-Include headline, subheadline, and CTA button above the phone.
+Prompt:
+Build a hero section for a mobile app landing page. The design features a centered phone mockup with a subtle glow/shadow effect. Surrounding the phone are 3–4 feature callouts that gently float or orbit. The layout also includes a headline, subheadline, and a call-to-action button positioned above the phone.
 
-live link:https://mobile-app-hero-14.vercel.app/
+Live Demo:
+https://mobile-app-hero-14.vercel.app/
